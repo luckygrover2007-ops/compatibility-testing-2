@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Your Result &mdash; Two Circles{% endblock %}
+
+{% block content %}
+<section class="results">
+  <p class="eyebrow">{{ name_a }} &amp; {{ name_b }}</p>
+  <h1>You're a <span class="accent">{{ overall }}%</span> match</h1>
+
+  <div class="venn-wrap">
+    <svg viewBox="0 0 420 300" class="venn-animated" id="venn-svg" data-score="{{ overall }}">
+      <circle cx="160" cy="150" r="100" class="circle-a" id="circle-a" />
+      <circle cx="260" cy="150" r="100" class="circle-b" id="circle-b" />
+    </svg>
+    <div class="venn-labels">
+      <span class="badge badge-a">{{ name_a }}</span>
+      <span class="badge badge-b">{{ name_b }}</span>
+    </div>
+  </div>
+
+  <h2 class="breakdown-title">Breakdown by category</h2>
+  <div class="breakdown">
+    {% for item in breakdown %}
+    <div class="breakdown-row">
+      <p class="breakdown-label">{{ item.label }}</p>
+      <div class="bar-track">
+        <div class="bar-fill" style="width: {{ item.score }}%;"></div>
+      </div>
+      <p class="breakdown-score">{{ item.score }}%</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="results-actions">
+    <a class="btn btn-primary" href="{{ url_for('quiz') }}">Take another test</a>
+    <a class="btn btn-ghost" href="{{ url_for('history') }}">View history</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  animateVenn(document.getElementById('venn-svg'));
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not Found &mdash; Two Circles{% endblock %}
+
+{% block content %}
+<section class="not-found">
+  <h1>That result doesn't exist.</h1>
+  <p>It may have been cleared, or the link is off. <a href="{{ url_for('home') }}">Go back home</a>.</p>
+</section>
+{% endblock %}

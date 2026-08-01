@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}History &mdash; Two Circles{% endblock %}
+
+{% block content %}
+<section class="history">
+  <h1>Past results</h1>
+
+  {% if results|length == 0 %}
+  <p class="empty-state">No tests taken yet. <a href="{{ url_for('quiz') }}">Take the first one</a>.</p>
+  {% else %}
+  <table class="history-table">
+    <thead>
+      <tr>
+        <th>Pair</th>
+        <th>Score</th>
+        <th>Date</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in results %}
+      <tr>
+        <td>{{ row['name_a'] }} &amp; {{ row['name_b'] }}</td>
+        <td class="mono">{{ row['overall_score'] }}%</td>
+        <td class="mono">{{ row['created_at'][:10] }}</td>
+        <td><a class="btn btn-ghost btn-small" href="{{ url_for('results', result_id=row['id']) }}">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% endblock %}
